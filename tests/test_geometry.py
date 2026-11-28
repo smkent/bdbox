@@ -362,9 +362,9 @@ def test_scan_main_globals_returns_shapes(
 
     class MockMain(MockMainBase):
         count: int
-        box: mock_b123d.Shape
-        sphere: mock_b123d.Shape
-        _private: mock_b123d.Shape
+        box: mock_b123d.Shape  # ty: ignore[invalid-type-form]
+        sphere: mock_b123d.Shape  # ty: ignore[invalid-type-form]
+        _private: mock_b123d.Shape  # ty: ignore[invalid-type-form]
         things: tuple[Any, ...]
         mapping: dict[Any, Any]
         custom_showable_object: object

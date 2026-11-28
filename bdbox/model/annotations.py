@@ -67,10 +67,10 @@ class Annotater:
         if preset_list:
             preset_names = tuple(p.name for p in preset_list)
             annotations["preset"] = Literal[preset_names] | None  # ty: ignore[invalid-type-form]
-            sub_cls.preset = field(default=None, kw_only=True)  # ty: ignore[unresolved-attribute]
+            sub_cls.preset = field(default=None, kw_only=True)  # ty: ignore[missing-attribute]
         else:
             annotations["preset"] = ClassVar[str | None]
-            sub_cls.preset = None  # ty: ignore[unresolved-attribute]
+            sub_cls.preset = None  # ty: ignore[missing-attribute]
 
         # Apply annotations in original attribute order
         sub_cls.__annotations__ = {
