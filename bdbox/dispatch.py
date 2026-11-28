@@ -90,7 +90,7 @@ class Thread(StdlibThread):
             daemon=self.daemon,
         )
         if not self.name:
-            self.name = self._name  # ty: ignore[unresolved-attribute]
+            self.name = self._name  # ty: ignore[missing-attribute]
 
     def run(self) -> None:
         log.trace("Thread start")
@@ -121,7 +121,7 @@ class Dispatch:
 
         @cached_property
         def display_name(self) -> str:
-            return self.name or self.callback.__qualname__  # ty: ignore[unresolved-attribute]
+            return self.name or self.callback.__qualname__  # ty: ignore[missing-attribute]
 
     exit: Event = field(default_factory=lambda: Event(name="exit"))
     exit_callbacks_thread: Thread | None = None
