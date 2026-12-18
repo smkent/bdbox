@@ -16,8 +16,8 @@ postinstall = [
 ]
 
 [tools]
-betterleaks = "latest"
-jactionlint = "latest"
+betterleaks = "1"
+jactionlint = "2"
 node = "26"
 "pipx:copier" = "latest"
 prek = "latest"
