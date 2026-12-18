@@ -74,7 +74,7 @@ class CLIOptions:
 
 @dataclass
 class CLIAction(CLIOptions, Generic[T]):
-    action: ActionField = field(default_factory=RunAction, kw_only=True)
+    action: ActionField = field(default_factory=RunAction, kw_only=True)  # ty: ignore[invalid-type-form]
     params: tyro.conf.Suppress[T | None] = field(default_factory=lambda: None)
 
 
